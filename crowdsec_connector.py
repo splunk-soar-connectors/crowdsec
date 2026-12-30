@@ -23,7 +23,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Usage of the consts file is recommended
-from crowdsec_consts import *
+import crowdsec_consts as consts
 
 
 class RetVal(tuple):
@@ -83,7 +83,7 @@ class CrowdsecConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            if r.url != f"{CROWDSEC_BASE_URL}/check":
+            if r.url != f"{consts.CROWDSEC_BASE_URL}/check":
                 return RetVal(
                     action_result.set_status(
                         phantom.APP_ERROR,
@@ -191,7 +191,7 @@ class CrowdsecConnector(BaseConnector):
             action_result,
             params=None,
             headers={
-                "User-Agent": CROWDSEC_USER_AGENT,
+                "User-Agent": consts.CROWDSEC_USER_AGENT,
                 "x-api-key": self._apikey,
             },
         )
@@ -229,7 +229,7 @@ class CrowdsecConnector(BaseConnector):
             action_result,
             params=None,
             headers={
-                "User-Agent": CROWDSEC_USER_AGENT,
+                "User-Agent": consts.CROWDSEC_USER_AGENT,
                 "x-api-key": self._apikey,
             },
         )
@@ -290,9 +290,9 @@ class CrowdsecConnector(BaseConnector):
         optional_config_name = config.get('optional_config_name')
         """
 
-        self._base_url = CROWDSEC_BASE_URL
+        self._base_url = consts.CROWDSEC_BASE_URL
         self._apikey = config["CROWDSEC_CTI_API_KEY"]
-        self._timeout = DEFAULT_TIMEOUT
+        self._timeout = consts.DEFAULT_TIMEOUT
         return phantom.APP_SUCCESS
 
     def finalize(self):
@@ -332,7 +332,7 @@ def main():
             login_url = CrowdsecConnector._get_phantom_base_url() + "/login"
 
             print("Accessing the Login page")
-            r = requests.get(login_url, verify=verify, timeout=DEFAULT_TIMEOUT)
+            r = requests.get(login_url, verify=verify, timeout=consts.DEFAULT_TIMEOUT)
             csrftoken = r.cookies["csrftoken"]
 
             data = dict()
@@ -346,7 +346,7 @@ def main():
 
             print("Logging into Platform to get the session id")
             r2 = requests.post(
-                login_url, verify=verify, data=data, headers=headers, timeout=DEFAULT_TIMEOUT
+                login_url, verify=verify, data=data, headers=headers, timeout=consts.DEFAULT_TIMEOUT
             )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
