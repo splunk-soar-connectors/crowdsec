@@ -4,7 +4,7 @@ Publisher: CrowdSec <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: CrowdSec <br>
 Product Name: CrowdSec <br>
-Minimum Product Version: 5.5.0
+Minimum Product Version: 7.0.0
 
 Splunk SOAR App which integrates with CrowdSec. It provides the ability to lookup an IP address in CrowdSec's threat intelligence feed
 
