@@ -1,4 +1,4 @@
-# File: crowdsec_consts.py
+# This source file is crowdsec_consts.py.
 #
 # Copyright (c) 2023-2026 CrowdSec
 #

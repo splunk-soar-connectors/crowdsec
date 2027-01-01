@@ -1,4 +1,4 @@
-# File: crowdsec_connector.py
+# This source file is crowdsec_connector.py.
 #
 # Copyright (c) 2023-2026 CrowdSec
 #
@@ -158,7 +158,6 @@ class CrowdsecConnector(BaseConnector):
         try:
             r = request_func(
                 url,
-                # auth=(username, password),  # basic authentication
                 verify=config.get("verify_server_cert", True),
                 timeout=self._timeout,
                 **kwargs,
@@ -220,7 +219,6 @@ class CrowdsecConnector(BaseConnector):
         ip = param["ip"]
 
         # Optional values should use the .get() function
-        # optional_parameter = param.get('optional_parameter', 'default_value')
 
         # make rest call
         self.save_progress("Calling CrowdSec CTI API")
@@ -251,7 +249,6 @@ class CrowdsecConnector(BaseConnector):
         return action_result.set_status(phantom.APP_SUCCESS)
 
         # For now return Error with a message, in case of success we don't set the message, but use the summary
-        # return action_result.set_status(phantom.APP_ERROR, "Action not yet implemented")
 
     def handle_action(self, param):
         ret_val = phantom.APP_SUCCESS

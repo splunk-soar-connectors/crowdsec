@@ -1,4 +1,4 @@
-# File: crowdsec_view.py
+# This source file is crowdsec_view.py.
 #
 # Copyright (c) 2023-2026 CrowdSec
 #
